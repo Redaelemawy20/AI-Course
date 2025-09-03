@@ -3,7 +3,7 @@ import express from "express";
 const app = express();
 
 app.get("/", (req, res) => {
-  res.send("Hello World");
+  res.send(`Hello World ${process.env.HAMO_KEY}`);
 });
 
 app.listen(3000, () => {
