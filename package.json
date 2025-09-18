@@ -15,7 +15,8 @@
       "packages/*"
    ],
    "dependencies": {
-      "express": "^5.1.0"
+      "express": "^5.1.0",
+      "openai": "^5.20.2"
    },
    "scripts": {
       "dev": "bun run index.ts",
