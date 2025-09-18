@@ -29,7 +29,10 @@ const Chatbot = () => {
          className="flex flex-col gap-2 items-end border-2 p-4 rounded-3xl"
       >
          <textarea
-            {...register('prompt', { required: true })}
+            {...register('prompt', {
+               required: true,
+               validate: (value) => value.trim().length > 0,
+            })}
             className="w-full border-0 focus:ring-0 focus:outline-none resize-none"
             placeholder="Ask anything"
             maxLength={1000}
