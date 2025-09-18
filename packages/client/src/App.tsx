@@ -1,27 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Button } from './components/ui/button';
+import Chatbot from './components/Chatbot';
 
 function App() {
-   const [message, setMessage] = useState('');
-
-   useEffect(() => {
-      fetch('/api/hamo')
-         .then((res) => res.json())
-         .then((data) => {
-            setMessage(data.message);
-         });
-   }, []);
-   const handleButtonClick = () => {
-      setMessage('Hi');
-   };
    return (
       <>
-         <h1 className="text-3xl font-bold underline text-red-500">
-            {message}
-         </h1>
-         <Button variant={'outline'} onClick={handleButtonClick}>
-            Click me
-         </Button>
+         <div className="p-4">
+            <Chatbot />
+         </div>
       </>
    );
 }
