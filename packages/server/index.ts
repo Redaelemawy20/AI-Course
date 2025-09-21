@@ -1,7 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import OpenAI from 'openai';
-
+import z from 'zod';
 dotenv.config();
 
 const client = new OpenAI({});
@@ -16,16 +16,30 @@ app.get('/api/hamo', (req, res) => {
       message: 'Hello World',
    });
 });
-
+const converstions = new Map<string, string>();
+const chatSchema = z.object({
+   prompt: z
+      .string()
+      .trim()
+      .min(1, 'Prompt is required')
+      .max(1000, 'Prompt is tooo long (max 1000 characters'),
+   conversationId: z.string().uuid(),
+});
 app.post('/api/chat', async (req, res) => {
-   const { prompt } = req.body;
+   const parsResult = chatSchema.safeParse(req.body);
+   if (!parsResult.success) {
+      res.status(400).json(parsResult.error.format());
+   }
+   const { prompt, converstion_id } = req.body;
    const response = await client.responses.create({
       model: 'gpt-4o-mini',
       input: prompt,
       temperature: 0.2,
       max_output_tokens: 100,
+      previous_response_id: converstions.get(converstion_id),
    });
    console.log(response.output_text);
+   converstions.set(converstion_id, response.id);
    res.json({
       message: response.output_text,
    });
