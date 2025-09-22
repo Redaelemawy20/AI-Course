@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import OpenAI from 'openai';
 import z from 'zod';
 import { conversationRepository } from './repositories/conversation.repository';
+import { chatService } from './services/chat.service';
 dotenv.config();
 
 const client = new OpenAI({});
@@ -33,18 +34,9 @@ app.post('/api/chat', async (req, res) => {
    }
    const { prompt, converstionId } = req.body;
    try {
-      const response = await client.responses.create({
-         model: 'gpt-4o-mini',
-         input: prompt,
-         temperature: 0.2,
-         max_output_tokens: 100,
-         previous_response_id:
-            conversationRepository.getLastResponseId(converstionId),
-      });
-      console.log(response.output_text);
-      conversationRepository.setLastResponseId(converstionId, response.id);
+      const response = await chatService.sendMessage(prompt, converstionId);
       res.json({
-         message: response.output_text,
+         message: response.message,
       });
    } catch (error) {
       res.status(500).json({ error: 'Failed to generate a response' });
